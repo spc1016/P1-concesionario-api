@@ -1,6 +1,6 @@
 spring:
   application:
-    name: library-api
+    name: concesionario-api
   profiles:
     active: dev
   web:
@@ -28,4 +28,4 @@ library:
 logging:
   level:
     root: info
-    com.joyfe.library: info
+    com.spc.concesionario: info

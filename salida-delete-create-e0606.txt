@@ -1,0 +1,30 @@
+HTTP/1.1 204 
+HTTP/1.1 201 
+Location: http://localhost:8080/api/v1/members/M004
+Content-Type: application/json
+Transfer-Encoding: chunked
+
+{
+  "id": "M004",
+  "name": "Marta Gil",
+  "email": "marta@example.com",
+  "type": "STUDENT"
+}
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 100
+
+[
+  {
+    "id": "M001",
+    "name": "Ana López"
+  },
+  {
+    "id": "M003",
+    "name": "Eva Ruiz"
+  },
+  {
+    "id": "M004",
+    "name": "Marta Gil"
+  }
+]

@@ -2,9 +2,9 @@ package com.spc.concesionario.exception;
 
 // Excepción base del dominio. Es unchecked (hereda de RuntimeException),
 // como todas las que usaremos en Spring (07.04).
-public abstract class LibraryException extends RuntimeException {
+public abstract class DealershipException extends RuntimeException {
 
-    protected LibraryException(String message) {
+    protected DealershipException(String message) {
         super(message);
     }
 }

@@ -1,11 +1,9 @@
 package com.spc.concesionario.controller;
 
-import com.spc.concesionario.dto.BookSummaryResponse;
-import com.spc.concesionario.dto.MemberRequest;
-import com.spc.concesionario.dto.MemberResponse;
-import com.spc.concesionario.dto.MemberSummaryResponse;
+import com.spc.concesionario.dto.*;
+import com.spc.concesionario.model.DealershipType;
 import com.spc.concesionario.model.MembershipType;
-import com.spc.concesionario.service.MemberService;
+import com.spc.concesionario.service.DealershipService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -24,21 +22,21 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/members")
+@RequestMapping("/api/v1/dealerships")
 public class MemberController {
 
-    private final MemberService memberService;
+    private final DealershipService dealershipService;
 
-    public MemberController(MemberService memberService) {
-        this.memberService = memberService;
+    public MemberController(DealershipService dealershipService) {
+        this.dealershipService = dealershipService;
     }
 
     @GetMapping
-    public List<MemberSummaryResponse> findAll(@RequestParam(required = false) MembershipType type) {
-        return memberService.findAll(type);
+    public List<DealershipSummaryResponse> findAll(@RequestParam(required = false) DealershipType type) {
+        return dealershipService.findAll(type);
     }
 
-    @GetMapping("/me")
+    /*@GetMapping("/me")
     public MemberResponse me(@RequestHeader("X-Member-Id") String memberId) {
         return memberService.findById(memberId);
     }
@@ -67,5 +65,5 @@ public class MemberController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable String id) {
         memberService.delete(id);
-    }
+    }*/
 }

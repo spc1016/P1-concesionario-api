@@ -3,7 +3,6 @@ package com.joyfe.concesionario.controller;
 import com.joyfe.concesionario.dto.DealershipRequest;
 import com.joyfe.concesionario.dto.DealershipResponse;
 import com.joyfe.concesionario.dto.DealershipSummaryResponse;
-import com.spc.concesionario.dto.*;
 import com.joyfe.concesionario.model.DealershipType;
 import com.joyfe.concesionario.service.DealershipService;
 import org.springframework.http.HttpStatus;
@@ -53,30 +52,4 @@ public class DealershipController {
     public void delete(@PathVariable Long id) {
         dealershipService.delete(id);
     }
-
-    /*@GetMapping("/me")
-    public MemberResponse me(@RequestHeader("X-Member-Id") String memberId) {
-        return memberService.findById(memberId);
-    }
-
-    @GetMapping("/{id}/loans")
-    public List<BookSummaryResponse> loans(@PathVariable String id) {
-        return memberService.loansOf(id);
-    }
-
-    @PostMapping
-    public ResponseEntity<MemberResponse> create(@RequestBody MemberRequest request) {
-        MemberResponse created = memberService.create(request);
-        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(created.id())
-                .toUri();
-        return ResponseEntity.created(location).body(created);
-    }
-
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable String id) {
-        memberService.delete(id);
-    }*/
 }

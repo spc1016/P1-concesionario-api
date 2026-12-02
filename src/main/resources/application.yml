@@ -28,4 +28,4 @@ library:
 logging:
   level:
     root: info
-    com.spc.concesionario: info
+    com.joyfe.concesionario: info

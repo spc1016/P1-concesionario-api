@@ -6,9 +6,9 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 // Provisional: @ResponseStatus hace que Spring responda con un 409 cuando sale esta excepción.
 // En 07.05 lo quitaremos y las excepciones del dominio volverán a no saber nada de HTTP.
 @ResponseStatus(HttpStatus.CONFLICT)
-public class BookAlreadyExistsException extends DealershipException {
+public class CarAlreadyExistsException extends DealershipException {
 
-    public BookAlreadyExistsException(String isbn) {
-        super("Ya existe un libro con ISBN " + isbn);
+    public CarAlreadyExistsException(String licensePlate) {
+        super("Ya existe un coche con matricula " + licensePlate);
     }
 }

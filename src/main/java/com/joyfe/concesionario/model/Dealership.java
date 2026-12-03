@@ -16,13 +16,9 @@ public record Dealership(
         boolean hasWorkshop) {
 
     public Dealership {
-        if (id == null || id.toString().isBlank()) {
-            throw new IllegalArgumentException("El socio necesita un id");
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("El concesionario necesita un id");
         }
-        if (phone.length() < 9|| phone.length() > 15) {
-            throw new IllegalArgumentException("Numero no válido: " + phone);
-        }
-        name = name.strip();
     }
 
     public String displayName() {

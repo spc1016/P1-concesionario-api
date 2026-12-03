@@ -1,8 +1,7 @@
-package com.joyfe.concesionario.controller;
+/*package com.joyfe.concesionario.controller;
 
 import com.joyfe.concesionario.config.LibraryProperties;
 import com.joyfe.concesionario.repository.BookRepository;
-import com.spc.concesionario.repository.MemberRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -28,4 +27,4 @@ public class LibraryInfoController {
     public LibraryInfo info() {
         return new LibraryInfo(properties.name(), bookRepository.count(), memberRepository.count());
     }
-}
+}*/

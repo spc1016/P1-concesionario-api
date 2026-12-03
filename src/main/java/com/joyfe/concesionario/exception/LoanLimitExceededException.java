@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 
 // Provisional hasta 07.05: un 409 cuando sale esta excepción de un controller.
 @ResponseStatus(HttpStatus.CONFLICT)
-public class LoanLimitExceededException extends LibraryException {
+public class LoanLimitExceededException extends DealershipException {
 
     private final int maxLoans;
 

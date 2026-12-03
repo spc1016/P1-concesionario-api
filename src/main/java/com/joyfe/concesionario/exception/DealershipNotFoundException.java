@@ -8,6 +8,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 public class DealershipNotFoundException extends DealershipException {
 
     public DealershipNotFoundException(Long dealershipId) {
-        super("No existe ningún concesionaio con id " + dealershipId);
+        super("No existe ningún concesionario con id " + dealershipId);
     }
 }

@@ -3,7 +3,6 @@ package com.joyfe.concesionario.mapper;
 import com.joyfe.concesionario.dto.DealershipRequest;
 import com.joyfe.concesionario.dto.DealershipResponse;
 import com.joyfe.concesionario.dto.DealershipSummaryResponse;
-import com.spc.concesionario.dto.*;
 import com.joyfe.concesionario.model.Dealership;
 import org.springframework.stereotype.Component;
 

@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 
 // Provisional hasta 07.05: un 404 cuando sale esta excepción de un controller.
 @ResponseStatus(HttpStatus.NOT_FOUND)
-public class BookNotFoundException extends LibraryException {
+public class BookNotFoundException extends DealershipException {
 
     private final String isbn;
 

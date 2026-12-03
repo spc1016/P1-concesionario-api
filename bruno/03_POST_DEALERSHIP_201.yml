@@ -1,0 +1,28 @@
+info:
+  name: 03_POST_DEALERSHIP_201
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: http://localhost:8080/api/v1/dealerships
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Motor Levante",
+        "city": "Valencia",
+        "address": "Av. del Puerto 12",
+        "phone": "963112233",
+        "capacity": 45,
+        "type": "OFFICIAL",
+        "hasWorkshop": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

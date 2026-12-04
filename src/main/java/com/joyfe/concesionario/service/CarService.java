@@ -1,16 +1,25 @@
 package com.joyfe.concesionario.service;
 
+import com.joyfe.concesionario.dto.CarRequest;
+import com.joyfe.concesionario.dto.CarResponse;
 import com.joyfe.concesionario.dto.CarSummaryResponse;
+import com.joyfe.concesionario.exception.CarAlreadyExistsException;
+import com.joyfe.concesionario.exception.CarNotFoundException;
+import com.joyfe.concesionario.exception.DealershipNotFoundException;
+import com.joyfe.concesionario.exception.InvalidCarException;
 import com.joyfe.concesionario.mapper.CarMapper;
+import com.joyfe.concesionario.model.Car;
 import com.joyfe.concesionario.model.FuelType;
 import com.joyfe.concesionario.repository.CarRepository;
+import com.joyfe.concesionario.repository.DealerhipRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
-// Las reglas del catálogo. Recibe y devuelve DTOs; por dentro trabaja con Book.
+// Las reglas del catálogo de coches. Recibe y devuelve DTOs; por dentro trabaja con Car.
 // No sabe nada de HTTP: ni ResponseEntity, ni códigos de estado, ni URIs.
 @Service
 public class CarService {
@@ -18,49 +27,100 @@ public class CarService {
     private static final Logger log = LoggerFactory.getLogger(CarService.class);
 
     private final CarRepository carRepository;
+    private final DealerhipRepository dealershipRepository;
     private final CarMapper carMapper;
 
-    public CarService(CarRepository carRepository, CarMapper carMapper) {
+    public CarService(CarRepository carRepository, DealerhipRepository dealershipRepository, CarMapper carMapper) {
         this.carRepository = carRepository;
+        this.dealershipRepository = dealershipRepository;
         this.carMapper = carMapper;
     }
 
-    public List<CarSummaryResponse> findAll(FuelType fuelType, int year, String licensePlate) {
+    public List<CarSummaryResponse> findAll(FuelType fuelType, Integer year, String licensePlate) {
         return carRepository.findAll().stream()
-                .filter(car -> fuelType == null ||car.fuelType() == fuelType)
-                .filter(car -> year <= 0 || car.year() == year)
-                .filter(car -> licensePlate == null || car.licensePlate() == licensePlate)
+                .filter(car -> fuelType == null || car.fuelType() == fuelType)
+                .filter(car -> year == null || car.year() == year)
+                .filter(car -> licensePlate == null || car.licensePlate().equalsIgnoreCase(licensePlate))
                 .map(carMapper::toSummary)
                 .toList();
     }
 
-    /*public CarResponse findByIsbn(String isbn) {
-        return bookMapper.toResponse(getBook(isbn));
+    public List<CarSummaryResponse> findByDealershipId(Long dealershipId) {
+        checkDealershipExists(dealershipId);
+        return carRepository.findAll().stream()
+                .filter(car -> car.dealershipId().equals(dealershipId))
+                .map(carMapper::toSummary)
+                .toList();
+    }
+
+    public CarResponse findById(Long id) {
+        return carMapper.toResponse(getCar(id));
     }
 
     public CarResponse create(CarRequest request) {
-        if (bookRepository.findById(request.isbn()).isPresent()) {
-            throw new CarAlreadyExistsException(request.isbn());
+        validateCar(request);
+        checkDealershipExists(request.dealershipId());
+
+        if (carRepository.findByLicensePlate(request.licensePlate()).isPresent()) {
+            throw new CarAlreadyExistsException(request.licensePlate());
         }
-        Book saved = bookRepository.save(bookMapper.toEntity(request));
-        log.info("Alta de libro: {}", saved);
-        return bookMapper.toResponse(saved);
+        Car saved = carRepository.save(carMapper.toEntity(carRepository.nextId(), request));
+        log.info("Alta de coche: {}", saved);
+        return carMapper.toResponse(saved);
     }
 
-    public CarResponse replace(String isbn, CarRequest request) {
-        getBook(isbn);   // comprueba que existe
-        return bookMapper.toResponse(bookRepository.save(bookMapper.toEntity(request)));
+    public CarResponse replace(Long id, CarRequest request) {
+        getCar(id);   // comprueba que existe
+        validateCar(request);
+        checkDealershipExists(request.dealershipId());
+
+        carRepository.findByLicensePlate(request.licensePlate())
+                .filter(other -> !other.id().equals(id))
+                .ifPresent(other -> {
+                    throw new CarAlreadyExistsException(request.licensePlate());
+                });
+
+        return carMapper.toResponse(carRepository.save(carMapper.toEntity(id, request)));
     }
 
-    public void delete(String isbn) {
-        if (!bookRepository.deleteById(isbn)) {
-            throw new CarNotFoundException(isbn);
+    public void delete(Long id) {
+        getCar(id);
+        carRepository.deleteById(id);
+    }
+
+    private Car getCar(Long id) {
+        return carRepository.findById(id)
+                .orElseThrow(() -> new CarNotFoundException(id));
+    }
+
+    private void checkDealershipExists(Long dealershipId) {
+        if (dealershipRepository.findById(dealershipId).isEmpty()) {
+            throw new DealershipNotFoundException(dealershipId);
         }
-        log.info("Baja de libro: {}", isbn);
     }
 
-    private Book getBook(String isbn) {
-        return bookRepository.findById(isbn)
-                .orElseThrow(() -> new CarNotFoundException(isbn));
-    }*/
+    private void validateCar(CarRequest request) {
+        if (request.brand() == null || request.brand().isBlank()) {
+            throw new InvalidCarException("La marca del coche es obligatoria");
+        }
+        if (request.model() == null || request.model().isBlank()) {
+            throw new InvalidCarException("El modelo del coche es obligatorio");
+        }
+        if (request.licensePlate() == null || request.licensePlate().isBlank()) {
+            throw new InvalidCarException("La matrícula del coche es obligatoria");
+        }
+        int currentYear = LocalDate.now().getYear();
+        if (request.year() < 1900 || request.year() > currentYear) {
+            throw new InvalidCarException("El año debe estar entre 1900 y " + currentYear);
+        }
+        if (request.price() <= 0) {
+            throw new InvalidCarException("El precio debe ser mayor que 0");
+        }
+        if (request.fuelType() == null) {
+            throw new InvalidCarException("El tipo de combustible es obligatorio");
+        }
+        if (request.dealershipId() == null) {
+            throw new InvalidCarException("El id del concesionario es obligatorio");
+        }
+    }
 }

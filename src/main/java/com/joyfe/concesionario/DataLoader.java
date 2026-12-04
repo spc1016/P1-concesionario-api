@@ -1,6 +1,6 @@
 package com.joyfe.concesionario;
 
-import com.joyfe.concesionario.repository.BookRepository;
+import com.joyfe.concesionario.repository.CarRepository;
 import com.joyfe.concesionario.repository.DealerhipRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,17 +14,17 @@ public class DataLoader implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DataLoader.class);
 
-    private final BookRepository books;
+    private final CarRepository cars;
     private final DealerhipRepository dealership;
 
-    public DataLoader(BookRepository books, DealerhipRepository dealership) {
-        this.books = books;
+    public DataLoader(CarRepository cars, DealerhipRepository dealership) {
+        this.cars = cars;
         this.dealership = dealership;
     }
 
     @Override
     public void run(ApplicationArguments args) {
-        SampleData.load(books, dealership);
-        log.info("Datos de ejemplo cargados: {} libros y {} concesionarios", books.count(), dealership.count());
+        SampleData.load(cars, dealership);
+        log.info("Datos de ejemplo cargados: {} coches y {} concesionarios", cars.count(), dealership.count());
     }
 }

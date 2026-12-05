@@ -3,7 +3,6 @@ package com.joyfe.concesionario.mapper;
 import com.joyfe.concesionario.dto.CarRequest;
 import com.joyfe.concesionario.dto.CarResponse;
 import com.joyfe.concesionario.dto.CarSummaryResponse;
-import com.joyfe.concesionario.model.Book;
 import com.joyfe.concesionario.model.Car;
 import org.springframework.stereotype.Component;
 
@@ -24,7 +23,7 @@ public class CarMapper {
         );
     }
 
-    public CarResponse toResponse(Car car) {
+    public CarResponse toResponse(Car car, String dealershipName) {
         return new CarResponse(
                 car.id(),
                 car.brand(),
@@ -33,7 +32,8 @@ public class CarMapper {
                 car.year(),
                 car.price(),
                 car.fuelType(),
-                car.dealershipId()
+                car.dealershipId(),
+                dealershipName
         );
     }
 

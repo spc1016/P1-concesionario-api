@@ -1,13 +1,16 @@
 package com.joyfe.concesionario.service;
 
+import com.joyfe.concesionario.dto.CarSummaryResponse;
 import com.joyfe.concesionario.dto.DealershipRequest;
 import com.joyfe.concesionario.dto.DealershipResponse;
 import com.joyfe.concesionario.dto.DealershipSummaryResponse;
 import com.joyfe.concesionario.exception.DealershipAlreadyExistsException;
+import com.joyfe.concesionario.exception.DealershipHasCarsException;
 import com.joyfe.concesionario.exception.DealershipNotFoundException;
 import com.joyfe.concesionario.mapper.DealershipMapper;
 import com.joyfe.concesionario.model.Dealership;
 import com.joyfe.concesionario.model.DealershipType;
+import com.joyfe.concesionario.repository.CarRepository;
 import com.joyfe.concesionario.repository.DealerhipRepository;
 import org.springframework.stereotype.Service;
 
@@ -18,15 +21,16 @@ import java.util.List;
 public class DealershipService {
 
     private final DealerhipRepository dealerhipRepository;
-    //private final LoanService loanService;   // un servicio puede usar otro servicio
+    private final CarRepository carRepository;
+    private final CarService carService;   // un servicio puede usar otro servicio
     private final DealershipMapper dealershipMapper;
-    //private final BookMapper bookMapper;
 
-    public DealershipService(DealerhipRepository dealerhipRepository, DealershipMapper dealershipMapper) {
+    public DealershipService(DealerhipRepository dealerhipRepository, CarRepository carRepository,
+                             CarService carService, DealershipMapper dealershipMapper) {
         this.dealerhipRepository = dealerhipRepository;
-        //this.loanService = loanService;
+        this.carRepository = carRepository;
+        this.carService = carService;
         this.dealershipMapper = dealershipMapper;
-        //this.bookMapper = bookMapper;
     }
 
     public List<DealershipSummaryResponse> findAll(DealershipType type) {
@@ -38,6 +42,10 @@ public class DealershipService {
 
     public DealershipResponse findById(Long id) {
         return dealershipMapper.toResponse(getDealership(id));
+    }
+
+    public List<CarSummaryResponse> carsOf(Long id) {
+        return carService.findByDealershipId(id);
     }
 
     public DealershipResponse create(DealershipRequest request) {
@@ -60,7 +68,12 @@ public class DealershipService {
 
     public void delete(Long id) {
         getDealership(id);
-        // TODO: Caundo implemente Cars comrpobar si el concesionario tiene para lanzar 409
+        int cars = (int) carRepository.findAll().stream()
+                .filter(car -> car.dealershipId().equals(id))
+                .count();
+        if (cars > 0) {
+            throw new DealershipHasCarsException(id, cars);
+        }
         dealerhipRepository.deleteById(id);
     }
 

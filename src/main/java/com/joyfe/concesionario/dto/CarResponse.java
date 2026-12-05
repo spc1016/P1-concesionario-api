@@ -11,6 +11,7 @@ public record CarResponse(
         int year,
         double price,
         FuelType fuelType,
-        Long dealershipId
+        Long dealershipId,
+        String dealershipName
 ) {
 }

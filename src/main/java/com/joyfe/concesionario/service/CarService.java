@@ -9,6 +9,7 @@ import com.joyfe.concesionario.exception.DealershipNotFoundException;
 import com.joyfe.concesionario.exception.InvalidCarException;
 import com.joyfe.concesionario.mapper.CarMapper;
 import com.joyfe.concesionario.model.Car;
+import com.joyfe.concesionario.model.Dealership;
 import com.joyfe.concesionario.model.FuelType;
 import com.joyfe.concesionario.repository.CarRepository;
 import com.joyfe.concesionario.repository.DealerhipRepository;
@@ -46,7 +47,7 @@ public class CarService {
     }
 
     public List<CarSummaryResponse> findByDealershipId(Long dealershipId) {
-        checkDealershipExists(dealershipId);
+        getDealership(dealershipId);
         return carRepository.findAll().stream()
                 .filter(car -> car.dealershipId().equals(dealershipId))
                 .map(carMapper::toSummary)
@@ -54,25 +55,27 @@ public class CarService {
     }
 
     public CarResponse findById(Long id) {
-        return carMapper.toResponse(getCar(id));
+        Car car = getCar(id);
+        Dealership dealership = getDealership(car.dealershipId());
+        return carMapper.toResponse(car, dealership.name());
     }
 
     public CarResponse create(CarRequest request) {
         validateCar(request);
-        checkDealershipExists(request.dealershipId());
+        Dealership dealership = getDealership(request.dealershipId());
 
         if (carRepository.findByLicensePlate(request.licensePlate()).isPresent()) {
             throw new CarAlreadyExistsException(request.licensePlate());
         }
         Car saved = carRepository.save(carMapper.toEntity(carRepository.nextId(), request));
         log.info("Alta de coche: {}", saved);
-        return carMapper.toResponse(saved);
+        return carMapper.toResponse(saved, dealership.name());
     }
 
     public CarResponse replace(Long id, CarRequest request) {
         getCar(id);   // comprueba que existe
         validateCar(request);
-        checkDealershipExists(request.dealershipId());
+        Dealership dealership = getDealership(request.dealershipId());
 
         carRepository.findByLicensePlate(request.licensePlate())
                 .filter(other -> !other.id().equals(id))
@@ -80,7 +83,8 @@ public class CarService {
                     throw new CarAlreadyExistsException(request.licensePlate());
                 });
 
-        return carMapper.toResponse(carRepository.save(carMapper.toEntity(id, request)));
+        Car updated = carRepository.save(carMapper.toEntity(id, request));
+        return carMapper.toResponse(updated, dealership.name());
     }
 
     public void delete(Long id) {
@@ -93,10 +97,9 @@ public class CarService {
                 .orElseThrow(() -> new CarNotFoundException(id));
     }
 
-    private void checkDealershipExists(Long dealershipId) {
-        if (dealershipRepository.findById(dealershipId).isEmpty()) {
-            throw new DealershipNotFoundException(dealershipId);
-        }
+    private Dealership getDealership(Long dealershipId) {
+        return dealershipRepository.findById(dealershipId)
+                .orElseThrow(() -> new DealershipNotFoundException(dealershipId));
     }
 
     private void validateCar(CarRequest request) {

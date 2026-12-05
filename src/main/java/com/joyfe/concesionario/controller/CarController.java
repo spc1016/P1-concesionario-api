@@ -1,7 +1,9 @@
 package com.joyfe.concesionario.controller;
 
-import com.joyfe.concesionario.dto.*;
-import com.joyfe.concesionario.model.DealershipType;
+import com.joyfe.concesionario.dto.CarRequest;
+import com.joyfe.concesionario.dto.CarResponse;
+import com.joyfe.concesionario.dto.CarSummaryResponse;
+import com.joyfe.concesionario.model.FuelType;
 import com.joyfe.concesionario.service.CarService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +25,7 @@ import java.util.List;
 // Solo HTTP: lee la petición, llama al servicio y construye la respuesta.
 // Ya no conoce el repositorio ni el mapper.
 @RestController
-@RequestMapping("/api/v1/books")
+@RequestMapping("/api/v1/cars")
 public class CarController {
 
     private final CarService carService;
@@ -32,18 +34,21 @@ public class CarController {
         this.carService = carService;
     }
 
-    /*@GetMapping
-    public List<DealershipSummaryResponse> findAll(@RequestParam(required = false) DealershipType type) {
-        return dealershipService.findAll(type);
+    @GetMapping
+    public List<CarSummaryResponse> findAll(@RequestParam(required = false) FuelType fuelType,
+                                            @RequestParam(required = false) Integer year,
+                                            @RequestParam(required = false) String licensePlate) {
+        return carService.findAll(fuelType, year, licensePlate);
     }
 
     @GetMapping("/{id}")
-    public DealershipResponse findById(@PathVariable Long id) {
-        return dealershipService.findById(id);
+    public CarResponse findById(@PathVariable Long id) {
+        return carService.findById(id);
     }
+
     @PostMapping
-    public ResponseEntity<DealershipResponse> create(@RequestBody DealershipRequest request){
-        DealershipResponse created = dealershipService.create(request);
+    public ResponseEntity<CarResponse> create(@RequestBody CarRequest request) {
+        CarResponse created = carService.create(request);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(created.id())
@@ -52,13 +57,13 @@ public class CarController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<DealershipResponse> replace(@PathVariable Long id, @RequestBody DealershipRequest request){
-        return ResponseEntity.ok(dealershipService.replace(id, request));
+    public ResponseEntity<CarResponse> replace(@PathVariable Long id, @RequestBody CarRequest request) {
+        return ResponseEntity.ok(carService.replace(id, request));
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
-        dealershipService.delete(id);
-    }*/
+        carService.delete(id);
+    }
 }

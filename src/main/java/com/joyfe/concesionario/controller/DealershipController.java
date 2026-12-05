@@ -1,5 +1,6 @@
 package com.joyfe.concesionario.controller;
 
+import com.joyfe.concesionario.dto.CarSummaryResponse;
 import com.joyfe.concesionario.dto.DealershipRequest;
 import com.joyfe.concesionario.dto.DealershipResponse;
 import com.joyfe.concesionario.dto.DealershipSummaryResponse;
@@ -32,6 +33,12 @@ public class DealershipController {
     public DealershipResponse findById(@PathVariable Long id) {
         return dealershipService.findById(id);
     }
+
+    @GetMapping("/{id}/cars")
+    public List<CarSummaryResponse> cars(@PathVariable Long id) {
+        return dealershipService.carsOf(id);
+    }
+
     @PostMapping
     public ResponseEntity<DealershipResponse> create(@RequestBody DealershipRequest request){
         DealershipResponse created = dealershipService.create(request);

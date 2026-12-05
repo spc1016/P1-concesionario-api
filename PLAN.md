@@ -7,29 +7,29 @@ Checklist paso a paso para completar los requisitos obligatorios del proyecto y 
 ## Fase 1: Terminar endpoints obligatorios y regla 409 de concesionarios
 
 ### 1.1 `CarController` (`/api/v1/cars`)
-- [ ] Crear/completar `src/main/java/com/joyfe/concesionario/controller/CarController.java` inyectando únicamente `CarService` por constructor (nunca repositorios).
-- [ ] **Endpoint 7 + ampliación filtros combinados (+0,25)**:
+- [x] Crear/completar `src/main/java/com/joyfe/concesionario/controller/CarController.java` inyectando únicamente `CarService` por constructor (nunca repositorios).
+- [x] **Endpoint 7 + ampliación filtros combinados (+0,25)**:
   - `GET /api/v1/cars` con `@RequestParam(required = false) FuelType fuelType`, `@RequestParam(required = false) Integer year` y `@RequestParam(required = false) String licensePlate`.
   - Devuelve `List<CarSummaryResponse>` (`200 OK`). Debe funcionar sin filtros, con uno solo o combinados.
-- [ ] **Endpoint 8**:
+- [x] **Endpoint 8**:
   - `GET /api/v1/cars/{id}` → llama a `carService.findById(id)` → `200 OK` / `404 Not Found`.
-- [ ] **Endpoint 9**:
+- [x] **Endpoint 9**:
   - `POST /api/v1/cars` → llama a `carService.create(request)` → devuelve `ResponseEntity.created(location).body(created)` (`201 Created` + cabecera `Location` con `ServletUriComponentsBuilder`).
   - Errores ya gestionados en `CarService`: `404` si el concesionario no existe, `400` si fallan año/precio/campos obligatorios, `409` si la matrícula ya existe.
-- [ ] **Ampliación `PUT` de recurso secundario (+0,25)**:
+- [x] **Ampliación `PUT` de recurso secundario (+0,25)**:
   - `PUT /api/v1/cars/{id}` → llama a `carService.replace(id, request)` → `200 OK` / `404` / `400` / `409`.
-- [ ] **Endpoint 10**:
+- [x] **Endpoint 10**:
   - `DELETE /api/v1/cars/{id}` con `@ResponseStatus(HttpStatus.NO_CONTENT)` → llama a `carService.delete(id)` → `204 No Content` / `404 Not Found`.
 
 ### 1.2 Completar `DealershipController` y `DealershipService`
-- [ ] **Endpoint 6** en `DealershipController.java`:
+- [x] **Endpoint 6** en `DealershipController.java`:
   - Inyectar `CarService` en el constructor de `DealershipController` (o exponerlo vía `DealershipService`).
   - Añadir `@GetMapping("/{id}/cars")` que devuelva `List<CarSummaryResponse>` llamando a `carService.findByDealershipId(id)` (`200 OK` / `404 Not Found` si el concesionario no existe).
-- [ ] **Regla `409` al borrar concesionario con coches** en `DealershipService.java`:
+- [x] **Regla `409` al borrar concesionario con coches** en `DealershipService.java`:
   - Inyectar `CarRepository` en `DealershipService`.
   - En `delete(Long id)` (donde está el `TODO`), contar cuántos coches tienen `car.dealershipId().equals(id)`.
   - Si hay alguno (`> 0`), lanzar `new DealershipHasCarsException(id, count)` (`409 Conflict`).
-- [ ] *(Opcional recomendable)* Enriquecer `CarResponse` con `String dealershipName`:
+- [x] *(Opcional recomendable)* Enriquecer `CarResponse` con `String dealershipName`:
   - Añadir `String dealershipName` al record `CarResponse`.
   - Actualizar `CarMapper.toResponse(Car car, String dealershipName)` y pasar el nombre del concesionario desde `CarService`.
 

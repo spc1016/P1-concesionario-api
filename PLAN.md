@@ -41,14 +41,14 @@ Checklist paso a paso para completar los requisitos obligatorios del proyecto y 
 
 > **Por qué esta ampliación:** suma **0,5 puntos** (junto con `PUT /api/v1/cars/{id}` y los filtros combinados ya alcanzas el máximo de **1,0 punto** de ampliaciones) y no obliga a modificar el modelo `Car`, los DTOs existentes ni `SampleData`.
 
-- [ ] **Crear el DTO record** `src/main/java/com/joyfe/concesionario/dto/DealershipStatsResponse.java` con campos calculados, por ejemplo:
+- [x] **Crear el DTO record** `src/main/java/com/joyfe/concesionario/dto/DealershipStatsResponse.java` con campos calculados, por ejemplo:
   - `Long dealershipId`
   - `String dealershipName`
   - `int totalCars`
   - `Map<FuelType, Long> carsByFuelType`
   - `double averagePrice`
   - `double averageYear` *(o `double totalInventoryValue`)*
-- [ ] **Implementar el cálculo con Java Streams** en `DealershipService` (por ejemplo, `DealershipStatsResponse getStats(Long id)`):
+- [x] **Implementar el cálculo con Java Streams** en `DealershipService` (por ejemplo, `DealershipStatsResponse getStats(Long id)`):
   - Buscar el concesionario con `getDealership(id)` (lanza `404` si no existe).
   - Obtener los coches del concesionario filtrando `carRepository.findAll()` por `car.dealershipId().equals(id)`.
   - Calcular con Streams:
@@ -56,7 +56,7 @@ Checklist paso a paso para completar los requisitos obligatorios del proyecto y 
     - `averagePrice`: `cars.stream().mapToDouble(Car::price).average().orElse(0.0)`
     - `averageYear`: `cars.stream().mapToInt(Car::year).average().orElse(0.0)`
   - Comprobar que si el concesionario no tiene coches (ej. ID `5`, *Sol Motores*), devuelve `200 OK` con `totalCars: 0`, mapa vacío `{}` y medias `0.0` sin dividir entre cero.
-- [ ] **Exponer el endpoint** en `DealershipController`:
+- [x] **Exponer el endpoint** en `DealershipController`:
   - `@GetMapping("/{id}/stats")` → devuelve `DealershipStatsResponse` (`200 OK` / `404 Not Found`).
 
 > **Commit sugerido:** `Añadir endpoint de estadísticas de concesionario calculadas con Streams`

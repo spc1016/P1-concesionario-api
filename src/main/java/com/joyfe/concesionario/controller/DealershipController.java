@@ -3,6 +3,7 @@ package com.joyfe.concesionario.controller;
 import com.joyfe.concesionario.dto.CarSummaryResponse;
 import com.joyfe.concesionario.dto.DealershipRequest;
 import com.joyfe.concesionario.dto.DealershipResponse;
+import com.joyfe.concesionario.dto.DealershipStatsResponse;
 import com.joyfe.concesionario.dto.DealershipSummaryResponse;
 import com.joyfe.concesionario.model.DealershipType;
 import com.joyfe.concesionario.service.DealershipService;
@@ -37,6 +38,11 @@ public class DealershipController {
     @GetMapping("/{id}/cars")
     public List<CarSummaryResponse> cars(@PathVariable Long id) {
         return dealershipService.carsOf(id);
+    }
+
+    @GetMapping("/{id}/stats")
+    public DealershipStatsResponse stats(@PathVariable Long id) {
+        return dealershipService.getStats(id);
     }
 
     @PostMapping

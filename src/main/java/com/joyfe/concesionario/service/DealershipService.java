@@ -3,19 +3,24 @@ package com.joyfe.concesionario.service;
 import com.joyfe.concesionario.dto.CarSummaryResponse;
 import com.joyfe.concesionario.dto.DealershipRequest;
 import com.joyfe.concesionario.dto.DealershipResponse;
+import com.joyfe.concesionario.dto.DealershipStatsResponse;
 import com.joyfe.concesionario.dto.DealershipSummaryResponse;
 import com.joyfe.concesionario.exception.DealershipAlreadyExistsException;
 import com.joyfe.concesionario.exception.DealershipHasCarsException;
 import com.joyfe.concesionario.exception.DealershipNotFoundException;
 import com.joyfe.concesionario.mapper.DealershipMapper;
+import com.joyfe.concesionario.model.Car;
 import com.joyfe.concesionario.model.Dealership;
 import com.joyfe.concesionario.model.DealershipType;
+import com.joyfe.concesionario.model.FuelType;
 import com.joyfe.concesionario.repository.CarRepository;
 import com.joyfe.concesionario.repository.DealerhipRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class DealershipService {
@@ -46,6 +51,33 @@ public class DealershipService {
 
     public List<CarSummaryResponse> carsOf(Long id) {
         return carService.findByDealershipId(id);
+    }
+
+    public DealershipStatsResponse getStats(Long id) {
+        Dealership dealership = getDealership(id);
+        List<Car> cars = carRepository.findAll().stream()
+                .filter(car -> car.dealershipId().equals(id))
+                .toList();
+
+        Map<FuelType, Long> carsByFuelType = cars.stream()
+                .collect(Collectors.groupingBy(Car::fuelType, Collectors.counting()));
+        double averagePrice = cars.stream()
+                .mapToDouble(Car::price)
+                .average()
+                .orElse(0.0);
+        double averageYear = cars.stream()
+                .mapToInt(Car::year)
+                .average()
+                .orElse(0.0);
+
+        return new DealershipStatsResponse(
+                dealership.id(),
+                dealership.name(),
+                cars.size(),
+                carsByFuelType,
+                averagePrice,
+                averageYear
+        );
     }
 
     public DealershipResponse create(DealershipRequest request) {

@@ -1,0 +1,28 @@
+info:
+  name: 09b_POST_CAR_DEALERSHIP_404
+  type: http
+  seq: 21
+
+http:
+  method: POST
+  url: http://localhost:8080/api/v1/cars
+  body:
+    type: json
+    data: |-
+      {
+        "brand": "Kia",
+        "model": "Sportage",
+        "licensePlate": "9111RTY",
+        "year": 2024,
+        "price": 32500.0,
+        "fuelType": "HYBRID",
+        "dealershipId": 999
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

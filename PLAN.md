@@ -94,35 +94,36 @@ El enunciado exige que **no queden clases de la biblioteca** (`Book`, `Member`, 
 
 Con la API recién arrancada (`.\mvnw.cmd spring-boot:run`), crear/actualizar y probar todas las peticiones en orden:
 
-- [ ] **Concesionarios (pendiente)**:
+- [x] **Concesionarios (pendiente)**:
   - Renombrar `TODO-05c_DELETE_DEALERSHIP_409.yml` → `05c_DELETE_DEALERSHIP_409.yml` y apuntar a `/api/v1/dealerships/1` (tiene coches → `409 Conflict`).
   - Verificar que `05_DELETE_DEALERSHIP_204.yml` borra `/api/v1/dealerships/5` (*Sol Motores*, sin coches → `204 No Content`).
-- [ ] **Endpoint 6 — Subrecurso**:
+- [x] **Endpoint 6 — Subrecurso**:
   - `06_GET_DEALERSHIP_CARS_200` → `GET /api/v1/dealerships/1/cars` (`200`)
   - `06b_GET_DEALERSHIP_CARS_404` → `GET /api/v1/dealerships/999/cars` (`404`)
-- [ ] **Endpoint 7 — Listado y filtros combinados (+0,25)**:
+- [x] **Endpoint 7 — Listado y filtros combinados (+0,25)**:
   - `07_GET_CARS_200` → `GET /api/v1/cars` (`200`, los 8 coches)
   - `07b_GET_CARS_FUEL_200` → `GET /api/v1/cars?fuelType=HYBRID` (`200`)
   - `07c_GET_CARS_COMBINED_200` → `GET /api/v1/cars?fuelType=HYBRID&year=2023` (`200`)
-- [ ] **Endpoint 8 — Coche por ID**:
+- [x] **Endpoint 8 — Coche por ID**:
   - `08_GET_CAR_200` → `GET /api/v1/cars/1` (`200`)
   - `08b_GET_CAR_404` → `GET /api/v1/cars/999` (`404`)
-- [ ] **Endpoint 9 — Alta de coche**:
+- [x] **Endpoint 9 — Alta de coche**:
   - `09_POST_CAR_201` → `POST /api/v1/cars` con datos válidos y `dealershipId: 1` (`201` + cabecera `Location`)
   - `09b_POST_CAR_DEALERSHIP_404` → `POST /api/v1/cars` con `dealershipId: 999` (`404`)
   - `09c_POST_CAR_INVALID_400` → `POST /api/v1/cars` con `price: -100` o `year: 1800` (`400`)
   - `09d_POST_CAR_DUPLICATE_409` → `POST /api/v1/cars` con matrícula repetida (`1234KLM`) (`409`)
-- [ ] **Ampliación PUT coche (+0,25)**:
+- [x] **Ampliación PUT coche (+0,25)**:
   - `09e_PUT_CAR_200` → `PUT /api/v1/cars/1` con datos válidos (`200`)
   - `09f_PUT_CAR_404` → `PUT /api/v1/cars/999` (`404`)
   - `09g_PUT_CAR_INVALID_400` → `PUT /api/v1/cars/1` con precio `<= 0` o año inválido (`400`)
-- [ ] **Endpoint 10 — Borrado de coche**:
+  - `09h_PUT_CAR_DUPLICATE_409` → `PUT /api/v1/cars/1` con matrícula de otro coche (`409`)
+- [x] **Endpoint 10 — Borrado de coche**:
   - `10_DELETE_CAR_204` → `DELETE /api/v1/cars/8` (`204`)
   - `10b_DELETE_CAR_404` → `DELETE /api/v1/cars/999` (`404`)
-- [ ] **Ampliación Stats (+0,50)**:
+- [x] **Ampliación Stats (+0,50)**:
   - `11_GET_DEALERSHIP_STATS_200` → `GET /api/v1/dealerships/1/stats` (`200`)
   - `11b_GET_DEALERSHIP_STATS_404` → `GET /api/v1/dealerships/999/stats` (`404`)
-- [ ] Reiniciar la app y ejecutar **toda la colección en orden** para confirmar que cada petición devuelve el código de su nombre.
+- [x] Reiniciar la app y ejecutar **toda la colección en orden** para confirmar que cada petición devuelve el código de su nombre.
 
 > **Commit sugerido:** `Completar colección Bruno con endpoints de coches y ampliaciones`
 

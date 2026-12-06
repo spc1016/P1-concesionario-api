@@ -1,0 +1,28 @@
+info:
+  name: 09h_PUT_CAR_DUPLICATE_409
+  type: http
+  seq: 27
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/v1/cars/1
+  body:
+    type: json
+    data: |-
+      {
+        "brand": "Toyota",
+        "model": "Corolla",
+        "licensePlate": "5678MNP",
+        "year": 2024,
+        "price": 24500.0,
+        "fuelType": "HYBRID",
+        "dealershipId": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

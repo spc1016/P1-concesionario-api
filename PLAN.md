@@ -67,24 +67,24 @@ Checklist paso a paso para completar los requisitos obligatorios del proyecto y 
 
 El enunciado exige que **no queden clases de la biblioteca** (`Book`, `Member`, `Loan`, `Library`).
 
-- [ ] **Borrar clases Java sobrantes**:
+- [x] **Borrar clases Java sobrantes**:
   - `controller/HelloController.java` y `controller/LibraryInfoController.java`
   - `config/LibraryConfig.java` y `config/LibraryProperties.java` (y el paquete `config/` si queda vacío y no usas `CorsConfig`)
   - `model/Book.java`, `model/Genre.java` y `model/MembershipType.java`
   - `exception/LoanLimitExceededException.java`, `exception/LoanNotFoundException.java`, `exception/MemberHasLoansException.java` y `exception/NoCopiesAvailableException.java`
-- [ ] **Limpiar imports sin usar**:
+- [x] **Limpiar imports sin usar**:
   - `CarMapper.java` (import de `Book`)
   - `CarRepository.java` (imports de `Book` y `Genre`)
   - `InMemoryCarRepository.java` (import de `Dealership`)
-- [ ] **Renombrar clases y referencias**:
+- [x] **Renombrar clases y referencias**:
   - Renombrar `LibraryApiApplication.java` → `ConcesionarioApiApplication.java` (y `LibraryApiApplicationTests.java` → `ConcesionarioApiApplicationTests.java`) usando *Refactor → Rename*.
   - *(Opcional)* Corregir typo `DealerhipRepository` → `DealershipRepository` con *Refactor → Rename*.
   - En `src/main/resources/application.yml`: eliminar el bloque `library:` (líneas 10–26).
   - En `src/main/resources/application-dev.yml`: cambiar `com.joyfe.library` por `com.joyfe.concesionario` y `logs/library-api.log` por `logs/concesionario-api.log`.
-- [ ] **Borrar archivos residuales de la solución base**:
+- [x] **Borrar archivos residuales de la solución base**:
   - Carpeta `requests/`
   - Ficheros `salida-concurrency-e0606.txt`, `salida-concurrency-s0605.txt`, `salida-delete-create-e0606.txt`, `salida-delete-create-s0605.txt`
-- [ ] Hacer *Find in Files* buscando `Book`, `Member`, `Loan` y `Library` para verificar que no queda ninguna referencia.
+- [x] Hacer *Find in Files* buscando `Book`, `Member`, `Loan` y `Library` para verificar que no queda ninguna referencia.
 
 > **Commit sugerido:** `Eliminar clases y configuración residuales de la biblioteca`
 

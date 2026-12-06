@@ -1,7 +1,7 @@
 package com.joyfe.concesionario;
 
 import com.joyfe.concesionario.repository.CarRepository;
-import com.joyfe.concesionario.repository.DealerhipRepository;
+import com.joyfe.concesionario.repository.DealershipRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
@@ -15,9 +15,9 @@ public class DataLoader implements ApplicationRunner {
     private static final Logger log = LoggerFactory.getLogger(DataLoader.class);
 
     private final CarRepository cars;
-    private final DealerhipRepository dealership;
+    private final DealershipRepository dealership;
 
-    public DataLoader(CarRepository cars, DealerhipRepository dealership) {
+    public DataLoader(CarRepository cars, DealershipRepository dealership) {
         this.cars = cars;
         this.dealership = dealership;
     }

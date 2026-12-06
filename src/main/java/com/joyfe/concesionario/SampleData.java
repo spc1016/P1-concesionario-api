@@ -5,7 +5,7 @@ import com.joyfe.concesionario.model.Dealership;
 import com.joyfe.concesionario.model.DealershipType;
 import com.joyfe.concesionario.model.FuelType;
 import com.joyfe.concesionario.repository.CarRepository;
-import com.joyfe.concesionario.repository.DealerhipRepository;
+import com.joyfe.concesionario.repository.DealershipRepository;
 
 import java.time.LocalDate;
 
@@ -16,7 +16,7 @@ public final class SampleData {
     private SampleData() {
     }
 
-    public static void load(CarRepository cars, DealerhipRepository dealerships) {
+    public static void load(CarRepository cars, DealershipRepository dealerships) {
         Dealership d1 = dealerships.save(new Dealership(dealerships.nextId(), "AutoMadrid Centro", "Madrid", "Calle de Alcalá 120", "912345678", 50, DealershipType.OFFICIAL, LocalDate.of(2015, 3, 10), true));
         Dealership d2 = dealerships.save(new Dealership(dealerships.nextId(), "MotorSur", "Sevilla", "Av. de Andalucía 45", "954123456", 35, DealershipType.MULTIBRAND, LocalDate.of(2018, 7, 22), true));
         Dealership d3 = dealerships.save(new Dealership(dealerships.nextId(), "Ocasión Norte", "Bilbao", "Gran Vía 80", "944987654", 20, DealershipType.USED, LocalDate.of(2021, 11, 5), false));

@@ -13,7 +13,7 @@ import java.util.concurrent.atomic.AtomicLong;
 // Un único objeto (singleton) al que llegan peticiones de muchos hilos a la vez:
 // ConcurrentHashMap y AtomicInteger son seguros con varios hilos; LinkedHashMap y "count() + 1" no.
 @Repository
-public class InMemoryDealershipRepository implements DealerhipRepository {
+public class InMemoryDealershipRepository implements DealershipRepository {
 
     private final Map<Long, Dealership> dealerships = new ConcurrentHashMap<>();
     private final AtomicLong sequence = new AtomicLong();

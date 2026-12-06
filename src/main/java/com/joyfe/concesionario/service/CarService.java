@@ -12,7 +12,7 @@ import com.joyfe.concesionario.model.Car;
 import com.joyfe.concesionario.model.Dealership;
 import com.joyfe.concesionario.model.FuelType;
 import com.joyfe.concesionario.repository.CarRepository;
-import com.joyfe.concesionario.repository.DealerhipRepository;
+import com.joyfe.concesionario.repository.DealershipRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -28,10 +28,10 @@ public class CarService {
     private static final Logger log = LoggerFactory.getLogger(CarService.class);
 
     private final CarRepository carRepository;
-    private final DealerhipRepository dealershipRepository;
+    private final DealershipRepository dealershipRepository;
     private final CarMapper carMapper;
 
-    public CarService(CarRepository carRepository, DealerhipRepository dealershipRepository, CarMapper carMapper) {
+    public CarService(CarRepository carRepository, DealershipRepository dealershipRepository, CarMapper carMapper) {
         this.carRepository = carRepository;
         this.dealershipRepository = dealershipRepository;
         this.carMapper = carMapper;

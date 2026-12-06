@@ -2,7 +2,7 @@ package com.joyfe.concesionario.dto;
 
 import com.joyfe.concesionario.model.DealershipType;
 
-// En el listado de socios no se muestra el email.
+// En el listado de concesionarios solo se muestran los datos resumidos.
 public record DealershipSummaryResponse(
         Long id,
         String name,

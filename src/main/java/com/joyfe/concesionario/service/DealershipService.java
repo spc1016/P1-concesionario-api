@@ -14,7 +14,7 @@ import com.joyfe.concesionario.model.Dealership;
 import com.joyfe.concesionario.model.DealershipType;
 import com.joyfe.concesionario.model.FuelType;
 import com.joyfe.concesionario.repository.CarRepository;
-import com.joyfe.concesionario.repository.DealerhipRepository;
+import com.joyfe.concesionario.repository.DealershipRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -25,21 +25,21 @@ import java.util.stream.Collectors;
 @Service
 public class DealershipService {
 
-    private final DealerhipRepository dealerhipRepository;
+    private final DealershipRepository dealershipRepository;
     private final CarRepository carRepository;
     private final CarService carService;   // un servicio puede usar otro servicio
     private final DealershipMapper dealershipMapper;
 
-    public DealershipService(DealerhipRepository dealerhipRepository, CarRepository carRepository,
+    public DealershipService(DealershipRepository dealershipRepository, CarRepository carRepository,
                              CarService carService, DealershipMapper dealershipMapper) {
-        this.dealerhipRepository = dealerhipRepository;
+        this.dealershipRepository = dealershipRepository;
         this.carRepository = carRepository;
         this.carService = carService;
         this.dealershipMapper = dealershipMapper;
     }
 
     public List<DealershipSummaryResponse> findAll(DealershipType type) {
-        return dealerhipRepository.findAll().stream()
+        return dealershipRepository.findAll().stream()
                 .filter(dealership -> type == null || dealership.type() == type)
                 .map(dealershipMapper::toSummary)
                 .toList();
@@ -83,8 +83,8 @@ public class DealershipService {
     public DealershipResponse create(DealershipRequest request) {
         dealershipExists(request.name(), null);
 
-        Dealership saved = dealerhipRepository.save(
-                dealershipMapper.toEntity(dealerhipRepository.nextId(), LocalDate.now(), request)
+        Dealership saved = dealershipRepository.save(
+                dealershipMapper.toEntity(dealershipRepository.nextId(), LocalDate.now(), request)
         );
         return dealershipMapper.toResponse(saved);
     }
@@ -94,7 +94,7 @@ public class DealershipService {
         dealershipExists(request.name(), id);
 
         Dealership updated = dealershipMapper.toEntity(id, existing.openingDate(), request);
-        return dealershipMapper.toResponse(dealerhipRepository.save(updated));
+        return dealershipMapper.toResponse(dealershipRepository.save(updated));
 
     }
 
@@ -106,17 +106,17 @@ public class DealershipService {
         if (cars > 0) {
             throw new DealershipHasCarsException(id, cars);
         }
-        dealerhipRepository.deleteById(id);
+        dealershipRepository.deleteById(id);
     }
 
     private Dealership getDealership(Long id) {
-        return dealerhipRepository.findById(id)
+        return dealershipRepository.findById(id)
                 .orElseThrow(() -> new DealershipNotFoundException(id));
     }
 
     private void dealershipExists(String name, Long excludeId){
         String normalizedName = name.strip();
-        boolean exists = dealerhipRepository.findAll().stream()
+        boolean exists = dealershipRepository.findAll().stream()
                 .filter(d -> !d.id().equals(excludeId))
                 .anyMatch(dealership -> dealership.name().equalsIgnoreCase(normalizedName));
         if(exists){

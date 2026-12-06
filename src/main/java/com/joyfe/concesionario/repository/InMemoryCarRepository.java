@@ -1,7 +1,6 @@
 package com.joyfe.concesionario.repository;
 
 import com.joyfe.concesionario.model.Car;
-import com.joyfe.concesionario.model.Dealership;
 import com.joyfe.concesionario.model.FuelType;
 import org.springframework.stereotype.Repository;
 

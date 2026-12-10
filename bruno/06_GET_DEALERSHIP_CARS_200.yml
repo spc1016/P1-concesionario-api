@@ -1,7 +1,7 @@
 info:
   name: 06_GET_DEALERSHIP_CARS_200
   type: http
-  seq: 13
+  seq: 15
 
 http:
   method: GET

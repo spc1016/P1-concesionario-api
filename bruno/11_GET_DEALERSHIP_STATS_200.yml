@@ -1,7 +1,7 @@
 info:
   name: 11_GET_DEALERSHIP_STATS_200
   type: http
-  seq: 30
+  seq: 32
 
 http:
   method: GET

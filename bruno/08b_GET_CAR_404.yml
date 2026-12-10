@@ -1,7 +1,7 @@
 info:
   name: 08b_GET_CAR_404
   type: http
-  seq: 19
+  seq: 21
 
 http:
   method: GET

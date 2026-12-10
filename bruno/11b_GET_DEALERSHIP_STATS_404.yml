@@ -1,7 +1,7 @@
 info:
   name: 11b_GET_DEALERSHIP_STATS_404
   type: http
-  seq: 31
+  seq: 33
 
 http:
   method: GET

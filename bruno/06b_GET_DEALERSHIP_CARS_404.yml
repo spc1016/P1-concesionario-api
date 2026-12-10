@@ -1,7 +1,7 @@
 info:
   name: 06b_GET_DEALERSHIP_CARS_404
   type: http
-  seq: 14
+  seq: 16
 
 http:
   method: GET

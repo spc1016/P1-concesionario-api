@@ -16,8 +16,8 @@ La API queda en `http://localhost:8080`. Los datos de ejemplo se cargan al arran
 |---|---|---|---|
 | GET | `/api/v1/dealerships` | Lista todos los concesionarios (filtro opcional `?type=OFFICIAL\|MULTIBRAND\|USED`) | `200` |
 | GET | `/api/v1/dealerships/{id}` | Obtiene el detalle de un concesionario por id | `200`, `404` |
-| POST | `/api/v1/dealerships` | Crea un concesionario | `201` + `Location`, `409` |
-| PUT | `/api/v1/dealerships/{id}` | Reemplaza todos los datos de un concesionario | `200`, `404`, `409` |
+| POST | `/api/v1/dealerships` | Crea un concesionario | `201` + `Location`, `400`, `409` |
+| PUT | `/api/v1/dealerships/{id}` | Reemplaza todos los datos de un concesionario | `200`, `400`, `404`, `409` |
 | DELETE | `/api/v1/dealerships/{id}` | Borra un concesionario | `204`, `404`, `409` |
 | GET | `/api/v1/dealerships/{id}/cars` | Lista los coches de un concesionario | `200`, `404` |
 | GET | `/api/v1/dealerships/{id}/stats` | *(Ampliación)* Resumen estadístico del concesionario calculado con Streams | `200`, `404` |
@@ -30,7 +30,7 @@ La API queda en `http://localhost:8080`. Los datos de ejemplo se cargan al arran
 ## Reglas de negocio
 - **404** cuando se pide, modifica o borra un concesionario o coche que no existe (`DealershipNotFoundException`, `CarNotFoundException`), al pedir los coches o estadísticas de un concesionario inexistente, o al crear/modificar un coche con un `dealershipId` que no existe.
 - **409** cuando se crea o modifica un concesionario con un nombre ya usado por otro (`DealershipAlreadyExistsException`), cuando se intenta borrar un concesionario que todavía tiene coches (`DealershipHasCarsException`), o cuando se crea/modifica un coche con una matrícula perteneciente a otro coche (`CarAlreadyExistsException`).
-- **400** cuando se crea o modifica un coche con datos inválidos (`InvalidCarException`): marca, modelo o matrícula vacíos, año fuera del rango `1900`–año actual, precio `<= 0`, o `fuelType`/`dealershipId` nulos.
+- **400** cuando se crea o modifica un concesionario con datos inválidos (`InvalidDealershipException`: nombre, ciudad, dirección o teléfono vacíos, capacidad `<= 0` o `type` nulo) o un coche con datos inválidos (`InvalidCarException`: marca, modelo o matrícula vacíos, año fuera del rango `1900`–año actual, precio `<= 0`, o `fuelType`/`dealershipId` nulos).
 
 ## Ampliaciones hechas
 - **Endpoint de resumen calculado con Streams (+0,5):** `GET /api/v1/dealerships/{id}/stats` devuelve `DealershipStatsResponse` con total de coches, conteo por tipo de combustible (`Collectors.groupingBy`), precio medio y año medio (devolviendo `0.0` y mapa vacío si el concesionario no tiene coches).
@@ -42,4 +42,4 @@ La API queda en `http://localhost:8080`. Los datos de ejemplo se cargan al arran
 - **DTOs `record` y mappers:** la API nunca expone los modelos `Dealership` ni `Car`. Se utilizan DTOs resumidos (`DealershipSummaryResponse`, `CarSummaryResponse`) para listados y DTOs completos para el detalle; `CarResponse` añade el campo `dealershipName` consultado desde el concesionario.
 - **Repositorios en memoria seguros:** `InMemoryDealershipRepository` e `InMemoryCarRepository` utilizan `ConcurrentHashMap` y `AtomicLong` (`nextId()`) para generar IDs sin colisiones tras borrados y devolver `findAll()` ordenado por `id`.
 - **Datos de ejemplo para probar todos los escenarios:** `SampleData` carga 5 concesionarios y 8 coches; el concesionario `5` (*Sol Motores*) no tiene coches para poder probar `DELETE /api/v1/dealerships/5` con `204` y estadísticas vacías.
-- **Colección Bruno ordenada:** la carpeta `bruno/` contiene 31 peticiones numeradas (`seq` 1 a 31) que cubren todos los casos de éxito y error de la tabla al ejecutarse en orden con la API recién arrancada.
+- **Colección Bruno ordenada:** la carpeta `bruno/` contiene 33 peticiones numeradas (`seq` 1 a 33) que cubren todos los casos de éxito y error de la tabla al ejecutarse en orden con la API recién arrancada.

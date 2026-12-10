@@ -1,7 +1,7 @@
 info:
   name: 09d_POST_CAR_DUPLICATE_409
   type: http
-  seq: 23
+  seq: 25
 
 http:
   method: POST

@@ -1,7 +1,7 @@
 info:
   name: 10_DELETE_CAR_204
   type: http
-  seq: 28
+  seq: 30
 
 http:
   method: DELETE

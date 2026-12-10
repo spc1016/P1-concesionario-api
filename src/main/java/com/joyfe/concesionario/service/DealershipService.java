@@ -8,6 +8,7 @@ import com.joyfe.concesionario.dto.DealershipSummaryResponse;
 import com.joyfe.concesionario.exception.DealershipAlreadyExistsException;
 import com.joyfe.concesionario.exception.DealershipHasCarsException;
 import com.joyfe.concesionario.exception.DealershipNotFoundException;
+import com.joyfe.concesionario.exception.InvalidDealershipException;
 import com.joyfe.concesionario.mapper.DealershipMapper;
 import com.joyfe.concesionario.model.Car;
 import com.joyfe.concesionario.model.Dealership;
@@ -81,6 +82,7 @@ public class DealershipService {
     }
 
     public DealershipResponse create(DealershipRequest request) {
+        validateDealership(request);
         dealershipExists(request.name(), null);
 
         Dealership saved = dealershipRepository.save(
@@ -91,6 +93,7 @@ public class DealershipService {
 
     public DealershipResponse replace(Long id, DealershipRequest request){
         Dealership existing = getDealership(id);
+        validateDealership(request);
         dealershipExists(request.name(), id);
 
         Dealership updated = dealershipMapper.toEntity(id, existing.openingDate(), request);
@@ -112,6 +115,27 @@ public class DealershipService {
     private Dealership getDealership(Long id) {
         return dealershipRepository.findById(id)
                 .orElseThrow(() -> new DealershipNotFoundException(id));
+    }
+
+    private void validateDealership(DealershipRequest request) {
+        if (request.name() == null || request.name().isBlank()) {
+            throw new InvalidDealershipException("El nombre del concesionario es obligatorio");
+        }
+        if (request.city() == null || request.city().isBlank()) {
+            throw new InvalidDealershipException("La ciudad del concesionario es obligatoria");
+        }
+        if (request.address() == null || request.address().isBlank()) {
+            throw new InvalidDealershipException("La dirección del concesionario es obligatoria");
+        }
+        if (request.phone() == null || request.phone().isBlank()) {
+            throw new InvalidDealershipException("El teléfono del concesionario es obligatorio");
+        }
+        if (request.capacity() <= 0) {
+            throw new InvalidDealershipException("La capacidad debe ser mayor que 0");
+        }
+        if (request.type() == null) {
+            throw new InvalidDealershipException("El tipo de concesionario es obligatorio");
+        }
     }
 
     private void dealershipExists(String name, Long excludeId){

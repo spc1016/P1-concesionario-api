@@ -1,0 +1,28 @@
+info:
+  name: 04d_PUT_DEALERSHIP_INVALID_400
+  type: http
+  seq: 11
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/v1/dealerships/1
+  body:
+    type: json
+    data: |-
+      {
+        "name": "AutoMadrid Centro Renovado",
+        "city": "Madrid",
+        "address": "Calle de Alcalá 122",
+        "phone": "912345679",
+        "capacity": 0,
+        "type": "OFFICIAL",
+        "hasWorkshop": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

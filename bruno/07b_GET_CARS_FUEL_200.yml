@@ -1,7 +1,7 @@
 info:
   name: 07b_GET_CARS_FUEL_200
   type: http
-  seq: 16
+  seq: 18
 
 http:
   method: GET

@@ -1,7 +1,7 @@
 info:
   name: 05_DELETE_DEALERSHIP_204
   type: http
-  seq: 10
+  seq: 12
 
 http:
   method: DELETE

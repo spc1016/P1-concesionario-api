@@ -1,7 +1,7 @@
 info:
   name: 10b_DELETE_CAR_404
   type: http
-  seq: 29
+  seq: 31
 
 http:
   method: DELETE

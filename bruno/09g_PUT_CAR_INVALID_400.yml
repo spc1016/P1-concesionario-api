@@ -1,7 +1,7 @@
 info:
   name: 09g_PUT_CAR_INVALID_400
   type: http
-  seq: 26
+  seq: 28
 
 http:
   method: PUT

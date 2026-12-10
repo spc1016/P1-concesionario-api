@@ -1,7 +1,7 @@
 info:
   name: 07c_GET_CARS_COMBINED_200
   type: http
-  seq: 17
+  seq: 19
 
 http:
   method: GET

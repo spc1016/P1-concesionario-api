@@ -1,7 +1,7 @@
 info:
   name: 09b_POST_CAR_DEALERSHIP_404
   type: http
-  seq: 21
+  seq: 23
 
 http:
   method: POST
